@@ -43,6 +43,15 @@ function validColumn(board, column){
   return valid
 }
 
+function validMoves(board){
+    let columns = []
+    for (let index=1;index<board[0].length+1;index++){
+        if(validColumn(board,index)){
+            columns.push(index)
+        }
+    }
+    return columns
+}
 function add_piece(board, piece, column){
     //Add piece to lowest empty column
     let top_empty=""
@@ -112,34 +121,35 @@ function game_over(board){
     return (any_spaces(board)===false || check_fours(board,"X") || check_fours(board,"O"))
 }
 
-function play_game(){
-    current_board = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "]]
+// function play_game(){
+//     current_board = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "]]
 
-    Turn = "X"
-    Winner = ""
-    while(game_over(current_board)===false){
-        printBoard(current_board)
-        let col = readlineSync.question("It is " + Turn + "'s turn, please select a column: \n")
-        while (validColumn(current_board, col) === false){
-            col = readlineSync.question("Please select a valid column: \n")
-        }
-        add_piece(current_board, Turn, col)
-        if (check_fours(current_board,Turn)){
-            Winner=Turn
-        }
-        if (Turn==="O"){
-            Turn = "X"
-        }else{
-            Turn = "O"
-        }
-    }
-    printBoard(current_board)
-    if(Winner==""){
-        console.log("It was a tie!")
-    } else{
-        console.log("The winner was " + Winner + "!")
-    }
-    process.exit()
-}
+//     Turn = "X"
+//     Winner = ""
+//     while(game_over(current_board)===false){
+//         printBoard(current_board)
+//         let col = readlineSync.question("It is " + Turn + "'s turn, please select a column: \n")
+//         while (validColumn(current_board, col) === false){
+//             col = readlineSync.question("Please select a valid column: \n")
+//         }
+//         add_piece(current_board, Turn, col)
+//         if (check_fours(current_board,Turn)){
+//             Winner=Turn
+//         }
+//         if (Turn==="O"){
+//             Turn = "X"
+//         }else{
+//             Turn = "O"
+//         }
+//     }
+//     printBoard(current_board)
+//     if(Winner==""){
+//         console.log("It was a tie!")
+//     } else{
+//         console.log("The winner was " + Winner + "!")
+//     }
+//     process.exit()
+// }
 
-play_game()
+// play_game()
+module.exports = {printBoard, validColumn,validMoves,  add_piece, game_over, check_fours }

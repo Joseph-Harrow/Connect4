@@ -45,97 +45,6 @@ function notePress(note){
   note.onclick = () => progressGame(current_board,Number(note.innerHTML));
 }
 
-//Function to get color from piece name
-function pieceColor(piece){
-  if (piece==="X"){
-    return "red"
-  } else{
-    return "yellow"
-  }
-}
-
-//Function to check if a selected column in board array is not full
-function validColumn(board, column){
-    let valid = true
-    //Check column not full
-    if (board[0][column-1] !== " "){
-        valid = false
-        console.log("Column Full!")
-    }
-
-  return valid
-}
-
-//Function to add piece to lowest empty row of selected column in board array and on game display
-function add_piece(board, piece, column){
-    //Add piece to lowest empty row
-    let top_empty=""
-    for (let i=0;i<board.length;i++){
-        if(board[i][column-1]===" " && i !== board.length-1){
-            top_empty=i
-        } else{
-            if(board[i][column-1]===" " && i === board.length-1){
-                top_empty=board.length-1
-            }
-            board[top_empty][column-1]=piece
-            let entry = top_empty*7+column-1
-            document.getElementById("slot"+entry).style.backgroundColor = pieceColor(piece)
-            break
-        }   
-    }
-}
-
-//Function to check if board is completely full
-function any_spaces(board){
-    let empty = false
-    for (let i of board[0]){
-        if (i === " "){
-            empty = true
-        }
-    }
-    return empty
-}
-
-//Function to check the board array for any instances of 4 pieces in a row
-function check_fours(board, piece){
-    //Horizontal fours
-    for (let row = 0;row<board.length;row++){
-        for (let i = 0;i<board[0].length-3;i++){
-            if (board[row][i]=== piece && board[row][i+1]=== piece && board[row][i+2]=== piece && board[row][i+3]=== piece){
-                return true
-            }
-        }
-    }
-
-    //Vertical fours
-    for (let row = 0;row<board.length-3;row++){
-        for (let i = 0;i<board[0].length;i++){
-            if (board[row][i]=== piece && board[row+1][i]=== piece && board[row+2][i]=== piece && board[row+3][i]=== piece){
-                return true
-            }
-        }
-    }
-
-    //Diagonal \ fours
-    for (let row = 0;row<board.length-3;row++){
-        for (let i = 0;i<board[0].length-3;i++){
-            if (board[row][i]=== piece && board[row+1][i+1]=== piece && board[row+2][i+2]=== piece && board[row+3][i+3]=== piece){
-                return true
-            }
-        }
-    }
-
-    //Diagonal / fours
-    for (let row = 3;row<board.length;row++){
-        for (let i = 0;i<board[0].length-3;i++){
-            if (board[row][i]=== piece && board[row-1][i+1]=== piece && board[row-2][i+2]=== piece && board[row-3][i+3]=== piece){
-                return true
-            }
-        }
-    }
-
-    return false
-}
 
 //Function to reset the game status, both the game board and inner variables.
 function gameReset(){
@@ -150,6 +59,7 @@ function gameReset(){
   }
 }
 
+//Function to start/restart a game
 function gameStart(){
   active_game=false
   gameReset()
@@ -159,13 +69,14 @@ function gameStart(){
   document.getElementsByClassName("TextBase")[0].style.visibility = "visible"
 }
 
+//Function to add a random piece to the board by the computer opponent
 function addComputerPiece(board){
   let pieceAdded = false;
   let randCol = 0
   while (!pieceAdded){
     randCol = Math.floor(Math.random()*7)+1
     if (validColumn(board, randCol)===true){
-      add_piece(board, "O", randCol)
+      add_piece(board, "O", randCol,true)
       pieceAdded = true
     } 
   }
@@ -190,6 +101,7 @@ function progressGameTwoPlayer(board){
 }
 }
 
+//Function to progress the game state by one player input for one player game
 function progressGameOnePlayer(board){
   //If piece added, check for end of game after
   if (check_fours(board, current_piece)){
@@ -201,7 +113,8 @@ function progressGameOnePlayer(board){
   }
   if (active_game){
     //If game not over, add Computer's piece and check for end of game after
-    addComputerPiece(board)
+    let computer_move = minimax(board, false, 3, -Infinity, Infinity)
+    add_piece(current_board, "O", computer_move[1],true)
     if (check_fours(board, "O")){
       document.getElementById("Message").innerHTML= "<a style='color:"+pieceColor("O")+";'>"+pieceColor("O")[0].toUpperCase() + pieceColor("O").slice(1)+"</a> has won! Click here to reset."
       active_game = false
@@ -218,7 +131,7 @@ function progressGameOnePlayer(board){
   
 }
 
-
+//Function to progress the game state for a player input, depending on the current game type
 function progressGame(board,column){
   //Check currently active game
   if (active_game===false){
@@ -229,7 +142,7 @@ function progressGame(board,column){
     document.getElementById("Message").innerHTML="Invalid column! Select a column with empty space for <a style='color:"+pieceColor(current_piece)+";'>" +pieceColor(current_piece)[0].toUpperCase() + pieceColor(current_piece).slice(1)+"</a>."
     return
   } else{
-    add_piece(board, current_piece, column)
+    add_piece(board, current_piece, column,true)
   }
   if (current_mode==="onePlayer"){
     progressGameOnePlayer(board)

@@ -70,7 +70,7 @@ function minimax(input_board, is_maximizing, depth, alpha, beta){
     return [best_value, best_move]
 }
 
-//Setup function for running a two player game
+//Setup function for running a single player game
 function play_game(){
     current_board = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "]]
 

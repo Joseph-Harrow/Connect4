@@ -17,7 +17,7 @@ def evaluate_board(board):
                     x_two_streak += 1
                 elif board[row][col]=="O" and board[row+1][col]=="O":
                     o_two_streak += 1
-    return x_two_streak-o_two_streak
+        return x_two_streak-o_two_streak
 
 def minimax(input_board, is_maximizing, depth, alpha, beta):
     # Base case - the game is over, so we return the value of the board

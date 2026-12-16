@@ -2,7 +2,7 @@ from Evaluators import *
 from Script import *
 from Minimax import *
 
-#Function to play 2*loops number of games with two different evaluators and return the number of wins for each
+#Function to play 2*loops number of games with two different evaluators with equal depth and return the number of wins for each
 def two_ai_game(eval1,eval2,loops,depth=4,**kwargs):    
     Eval1win = 0
     Eval2win = 0
@@ -22,7 +22,7 @@ def two_ai_game(eval1,eval2,loops,depth=4,**kwargs):
             secondeval = eval1
             firstevalargs = Eval2Args 
             secondevalargs = Eval1Args
-        for i in range(0,loops):
+        for k in range(0,loops):
             my_board = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "]]
             while not game_over(my_board):
                 #The "X" player finds their best move.
@@ -46,5 +46,13 @@ def two_ai_game(eval1,eval2,loops,depth=4,**kwargs):
                     Eval1win+=1
             else:
                 ties += 1
-    return [f"{eval1.__name__} with {Eval1Args}: {Eval1win}",f"{eval2.__name__} with {Eval2Args}: {Eval2win}",f"Ties: {ties}"]
-print(two_ai_game(combine_streaks,combine_streaks,20,4,Eval1Args=1,Eval2Args=4))
+    if Eval1Args != None and Eval2Args != None:
+        return [f"{eval1.__name__} with {Eval1Args}: {Eval1win}",f"{eval2.__name__} with {Eval2Args}: {Eval2win}",f"Ties: {ties}"]
+    if Eval1Args == None and Eval2Args != None:
+            return [f"{eval1.__name__}: {Eval1win}",f"{eval2.__name__} with {Eval2Args}: {Eval2win}",f"Ties: {ties}"]
+    if Eval1Args != None and Eval2Args == None:
+            return [f"{eval1.__name__} with {Eval1Args}: {Eval1win}",f"{eval2.__name__}: {Eval2win}",f"Ties: {ties}"]
+    if Eval1Args == None and Eval2Args == None:
+            return [f"{eval1.__name__}: {Eval1win}",f"{eval2.__name__}: {Eval2win}",f"Ties: {ties}"]
+
+#print(two_ai_game(combine_streaks,streak_threes,50,4,Eval1Args=8))

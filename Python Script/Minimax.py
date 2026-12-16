@@ -1,28 +1,20 @@
+from Evaluators import *
 from Script import *
 from copy import deepcopy
 import random
 
-def evaluate_board(board):
+def evaluator_base(board,func,*args):
     if check_fours(board, "X"):
         return float("Inf")
     elif check_fours(board, "O"):
         return -float("Inf")
     else:
-        x_two_streak = 0
-        o_two_streak = 0
-        for row in range(len(board)-1):
-            for col in range(len(board[0])):
-                # Check the value of board[row][col]
-                if board[row][col]=="X" and board[row+1][col]=="X":
-                    x_two_streak += 1
-                elif board[row][col]=="O" and board[row+1][col]=="O":
-                    o_two_streak += 1
-        return x_two_streak-o_two_streak
+        return func(board,*args)
 
-def minimax(input_board, is_maximizing, depth, alpha, beta):
+def minimax(input_board, is_maximizing, depth, alpha, beta, evaluator_func, *args):
     # Base case - the game is over, so we return the value of the board
     if game_over(input_board) or depth == 0:
-        return [evaluate_board(input_board), ""]
+        return [evaluator_base(input_board,evaluator_func,*args), ""]
     best_move = ""
     if is_maximizing == True:
         best_value = -float("Inf")
@@ -36,7 +28,7 @@ def minimax(input_board, is_maximizing, depth, alpha, beta):
     for move in moves:
         new_board = deepcopy(input_board)
         add_piece(new_board, symbol, move)
-        hypothetical_value = minimax(new_board, not is_maximizing, depth - 1,alpha,beta)[0]
+        hypothetical_value = minimax(new_board, not is_maximizing, depth - 1,alpha,beta,evaluator_func,*args)[0]
         if is_maximizing == True and hypothetical_value > best_value:
             best_value = hypothetical_value
             alpha = max(alpha, best_value)
@@ -66,7 +58,7 @@ def play_game():
     if check_fours(current_board,Turn):
       Winner = Turn
       break
-    computer_move = minimax(current_board, False, 3, -float("Inf"), float("Inf"))
+    computer_move = minimax(current_board, False, 3, -float("Inf"), float("Inf"),combine_streaks)
     add_piece(current_board, "O", computer_move[1])
     if check_fours(current_board,"O"):
         Winner = "O"
@@ -77,4 +69,4 @@ def play_game():
   else:
     print("The winner was " + Winner + "!")
 
-play_game()
+#play_game()

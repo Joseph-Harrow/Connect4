@@ -89,30 +89,28 @@ def game_over(board):
 
 
 # #Setup function for running a two player game
-# def play_game():
-#   current_board = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "]]
+def play_game():
+  current_board = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "]]
 
-#   Turn = "X"
-#   Winner = ""
-#   while(not game_over(current_board)):
-#     print_board(current_board)
-#     print(valid_moves(current_board))
-#     col = int(input("It is " + Turn + "'s turn, please select a column: \n" ))
-#     while valid_column(current_board, col) == False:
-#       col = int(input("Please select a valid column: \n"))
+  Turn = "X"
+  Winner = ""
+  while(not game_over(current_board)):
+    print_board(current_board)
+    print(valid_moves(current_board))
+    col = int(input("It is " + Turn + "'s turn, please select a column: \n" ))
+    while valid_column(current_board, col) == False:
+      col = int(input("Please select a valid column: \n"))
     
-#     add_piece(current_board, Turn, col)
-#     if check_fours(current_board,Turn):
-#       Winner = Turn
+    add_piece(current_board, Turn, col)
+    if check_fours(current_board,Turn):
+      Winner = Turn
     
-#     if Turn == "O":
-#       Turn = "X"
-#     else:
-#       Turn = "O"
-#   print_board(current_board)
-#   if Winner == "":
-#     print("It was a tie!")
-#   else:
-#     print("The winner was " + Winner + "!")
-
-# play_game()
+    if Turn == "O":
+      Turn = "X"
+    else:
+      Turn = "O"
+  print_board(current_board)
+  if Winner == "":
+    print("It was a tie!")
+  else:
+    print("The winner was " + Winner + "!")

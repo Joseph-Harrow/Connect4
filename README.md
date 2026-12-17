@@ -18,7 +18,7 @@ This project serves as a simple practice on a variety of coding skills, building
 
 ## Version History
 
-* 1.11 (15/12/26)
+* 1.11 (16/12/26)
     * Python version expanded to use and test evaluator functions
 * 1.1
     * Minimax opponent implemented in both Node and webpage versions

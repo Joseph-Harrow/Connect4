@@ -1,6 +1,6 @@
-from Evaluators import *
-from Script import *
-from Minimax import *
+from .Evaluators import *
+from .Script import *
+from .Minimax import *
 
 #Function to play 2*loops number of games with two different evaluators with equal depth and return the number of wins for each
 def two_ai_game(eval1,eval2,loops,depth=4,**kwargs):    
@@ -54,5 +54,3 @@ def two_ai_game(eval1,eval2,loops,depth=4,**kwargs):
             return [f"{eval1.__name__} with {Eval1Args}: {Eval1win}",f"{eval2.__name__}: {Eval2win}",f"Ties: {ties}"]
     if Eval1Args == None and Eval2Args == None:
             return [f"{eval1.__name__}: {Eval1win}",f"{eval2.__name__}: {Eval2win}",f"Ties: {ties}"]
-
-#print(two_ai_game(combine_streaks,streak_threes,50,4,Eval1Args=8))

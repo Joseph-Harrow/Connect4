@@ -1,7 +1,7 @@
 # Connect4
 A Connect 4 game on an interactive HTML webpage styled with CSS, using JavaScript to implement a two-player game and a single player version against a computer opponent using a minimax decision algorithm, with buttons to select between versions.
 
-The project also contains a command line version in Python using the exact same logic, however this version is designed to use variable evaluator functions for the minimax algorithm. Another program can then access these and the game functions in order to simulate many games with different evaluator functions against each other. A Jupyter notebook is currently being used to analyse the performance of these evaluators.
+The project also contains a command line version in Python using the exact same logic, however this version is designed to use variable evaluator functions for the minimax algorithm. Another program can then access these and the game functions in order to simulate many games with different evaluator functions against each other. A Jupyter notebook, *MinimaxModellingNotebook.ipynb* , is currently being used to analyse the performance of these evaluators.
 
 This repository also contains a JavaScript recreation of the base Python minimax version to run in a console using Node as well.
 
@@ -19,7 +19,7 @@ This project serves as a simple practice on a variety of coding skills, building
 
 ## Version History
 
-* 1.12 (17/12/26)
+* 1.12 (19/12/26)
     * Python version converted to local package, added more evaluators
     * Added notebook for analysis of evaluator performance
 * 1.11 (15/12/26)

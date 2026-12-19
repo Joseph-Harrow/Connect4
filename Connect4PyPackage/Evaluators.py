@@ -11,7 +11,6 @@ def vertical_twos(board, *args):
     o_two_streak = 0
     for row in range(len(board)-1):
         for col in range(len(board[0])):
-            # Check the value of board[row][col]
             if board[row][col]=="X" and board[row+1][col]=="X":
                 x_two_streak += 1
             elif board[row][col]=="O" and board[row+1][col]=="O":
@@ -155,7 +154,7 @@ def streak_twos(board, *args):
 def streak_threes(board, *args):
     x_three_streak = 0
     o_three_streak = 0
-        #Horizontal threes
+    #Horizontal threes
     for row in range(len(board)):
         for i in range(len(board[0])-2):
             if board[row][i]== "X" and board[row][i+1]== "X" and board[row][i+2]== "X":
@@ -191,7 +190,7 @@ def combine_streaks(board,factor):
     return factor*streak_threes(board)+streak_twos(board)
 
 #Evaluator that checks if possible to make a streak of four in each direction, then adds how many pieces already filled
-#Vertical streaks are weighted inversely by verticalweight, as they can be blocked easily
+#Vertical streaks are weighted inversely by verticalweight, as they can be blocked easily, and removed entirely if verticalweight = 0
 def filled_possible_fours(board, verticalweight):
     x_streaks = count_filled_possible_fours(board, "X",verticalweight)
     o_streaks = count_filled_possible_fours(board, "O",verticalweight)

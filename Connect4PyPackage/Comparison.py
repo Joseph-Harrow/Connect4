@@ -1,15 +1,17 @@
-from Evaluators import *
-from Script import *
-from Minimax import *
+from .Evaluators import *
+from .Script import *
+from .Minimax import *
 
 #Function to play 2*loops number of games with two different evaluators with equal depth and return the number of wins for each
-def two_ai_game(eval1,eval2,loops,depth=4,**kwargs):    
+def two_eval_sim(eval1,eval2,loops,depth=4,**kwargs):    
     Eval1win = 0
     Eval2win = 0
     ties = 0
+    Annotate = kwargs.get("Annotate")
     Eval1Args =kwargs.get("Eval1Args")
-    Eval2Args = kwargs.get("Eval2Args") 
-    print("Starting tests...")
+    Eval2Args = kwargs.get("Eval2Args")
+    if Annotate:
+        print("Starting tests...")
     for i in range(2):
         if i == 0:
             firsteval = eval1
@@ -17,7 +19,8 @@ def two_ai_game(eval1,eval2,loops,depth=4,**kwargs):
             firstevalargs = Eval1Args 
             secondevalargs = Eval2Args
         else:
-            print("Switching starting evaluator...")
+            if Annotate:
+                print("Switching starting evaluator...")
             firsteval = eval2
             secondeval = eval1
             firstevalargs = Eval2Args 
@@ -46,13 +49,16 @@ def two_ai_game(eval1,eval2,loops,depth=4,**kwargs):
                     Eval1win+=1
             else:
                 ties += 1
+            if Annotate and k == round(loops/2):
+                if i == 0:
+                    print('~25% done')
+                else:
+                    print('~75% done')
     if Eval1Args != None and Eval2Args != None:
-        return [f"{eval1.__name__} with {Eval1Args}: {Eval1win}",f"{eval2.__name__} with {Eval2Args}: {Eval2win}",f"Ties: {ties}"]
+        return {f"{eval1.__name__} with {Eval1Args}": Eval1win,f"{eval2.__name__} with {Eval2Args}": Eval2win,"Ties": ties}
     if Eval1Args == None and Eval2Args != None:
-            return [f"{eval1.__name__}: {Eval1win}",f"{eval2.__name__} with {Eval2Args}: {Eval2win}",f"Ties: {ties}"]
+        return {eval1.__name__: Eval1win,f"{eval2.__name__} with {Eval2Args}": Eval2win,"Ties": ties}
     if Eval1Args != None and Eval2Args == None:
-            return [f"{eval1.__name__} with {Eval1Args}: {Eval1win}",f"{eval2.__name__}: {Eval2win}",f"Ties: {ties}"]
+        return {f"{eval1.__name__} with {Eval1Args}": Eval1win,eval2.__name__: Eval2win,"Ties": ties}
     if Eval1Args == None and Eval2Args == None:
-            return [f"{eval1.__name__}: {Eval1win}",f"{eval2.__name__}: {Eval2win}",f"Ties: {ties}"]
-
-#print(two_ai_game(combine_streaks,streak_threes,50,4,Eval1Args=8))
+        return {eval1.__name__: Eval1win,eval2.__name__: Eval2win,"Ties": ties}

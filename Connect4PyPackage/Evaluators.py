@@ -1,6 +1,5 @@
-from Script import *
+from .Script import *
 import random
-test_board1 = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," ","X"," "," "],[" ","O","O"," ","O","X"," "],[" ","O","O"," ","X","X","X"]]
 
 #Test evaluator that just returns a random value
 def random_eval(board, *args):
@@ -12,7 +11,6 @@ def vertical_twos(board, *args):
     o_two_streak = 0
     for row in range(len(board)-1):
         for col in range(len(board[0])):
-            # Check the value of board[row][col]
             if board[row][col]=="X" and board[row+1][col]=="X":
                 x_two_streak += 1
             elif board[row][col]=="O" and board[row+1][col]=="O":
@@ -156,7 +154,7 @@ def streak_twos(board, *args):
 def streak_threes(board, *args):
     x_three_streak = 0
     o_three_streak = 0
-        #Horizontal threes
+    #Horizontal threes
     for row in range(len(board)):
         for i in range(len(board[0])-2):
             if board[row][i]== "X" and board[row][i+1]== "X" and board[row][i+2]== "X":
@@ -187,9 +185,102 @@ def streak_threes(board, *args):
                 o_three_streak +=1
     return x_three_streak-o_three_streak
 
-#Test evaluator combining the results of streak_twos and streak_threes with a variable factor
+#Combination evaluator combining the results of streak_twos and streak_threes with a variable factor
 def combine_streaks(board,factor):
     return factor*streak_threes(board)+streak_twos(board)
 
-# print(streak_twos(test_board1))
-# print(streak_threes(test_board1))
+#Evaluator that checks if possible to make a streak of four in each direction, then adds how many pieces already filled
+#Vertical streaks are weighted inversely by verticalweight, as they can be blocked easily, and removed entirely if verticalweight = 0
+def filled_possible_fours(board, verticalweight):
+    x_streaks = count_filled_possible_fours(board, "X",verticalweight)
+    o_streaks = count_filled_possible_fours(board, "O",verticalweight)
+    return x_streaks - o_streaks
+
+def count_filled_possible_fours(board, symbol,verticalweight):
+    count = 0
+    for row in range(len(board)):
+        for col in range(len(board[0])):
+            #down (works differently as can only be completed from above)
+            num_in_streak = 0
+            if board[row][col]==" ":
+                for i in range(1,4):
+                    if row + i < len(board):
+                        if board[row + i][col] == symbol:
+                            num_in_streak += 1
+                        else:
+                            break
+                if row + num_in_streak < 3:
+                     num_in_streak = 0
+                if verticalweight!=0:
+                    count += num_in_streak/verticalweight
+
+            if board[row][col] != symbol:
+                continue
+            
+            # right
+            if col < len(board[0]) - 3:
+                num_in_streak = 0
+                for i in range(4):
+                    if board[row][col + i] == symbol:
+                        num_in_streak += 1
+                    elif board[row][col + i] != " ":
+                        num_in_streak = 0
+                        break       
+                count += num_in_streak
+            #left
+            if col > 2:
+                num_in_streak = 0
+                for i in range(4):
+                    if board[row][col - i] == symbol:
+                        num_in_streak += 1
+                    elif board[row][col - i] != " ":
+                        num_in_streak = 0
+                        break
+                count += num_in_streak
+            #up-right
+            if col < len(board[0]) - 3 and row > 2:
+                num_in_streak = 0
+                for i in range(4):
+                    if board[row - i][col + i] == symbol:
+                        num_in_streak += 1
+                    elif board[row - i][col + i] != " ":
+                        num_in_streak = 0
+                        break
+                count += num_in_streak
+            #down-right
+            if col < len(board[0]) - 3 and row < len(board) - 3:
+                num_in_streak = 0
+                for i in range(4):
+                    if board[row + i][col + i] == symbol:
+                        num_in_streak += 1
+                    elif board[row + i][col + i] != " ":
+                        num_in_streak = 0
+                        break
+                count += num_in_streak
+            #down-left
+            if col > 2 and row < len(board) - 3:
+                num_in_streak = 0
+                for i in range(4):
+                    if board[row + i][col - i] == symbol:
+                        num_in_streak += 1
+                    elif board[row + i][col - i] != " ":
+                        num_in_streak = 0
+                        break
+                count += num_in_streak
+            #up-left
+            if col > 2 and row > 2:
+                num_in_streak = 0
+                for i in range(4):
+                    if board[row - i][col - i]== symbol:
+                        num_in_streak += 1
+                    elif board[row - i][col - i] != " ":
+                        num_in_streak = 0
+                        break
+                count += num_in_streak
+ 
+    return count
+
+
+#Potential Improvements: 
+#prioritise placing more central pieces (kinda auto for filled_possible_fours)
+#Discounting longer games

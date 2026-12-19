@@ -1,5 +1,5 @@
-from Evaluators import *
-from Script import *
+from .Evaluators import *
+from .Script import *
 from copy import deepcopy
 import random
 
@@ -41,7 +41,7 @@ def minimax(input_board, is_maximizing, depth, alpha, beta, evaluator_func, *arg
             break
     return [best_value, best_move]
 
-#Setup function for running a two player game
+#Setup function for running a single player game
 def play_game():
   current_board = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "]]
 
@@ -68,5 +68,3 @@ def play_game():
     print("It was a tie!")
   else:
     print("The winner was " + Winner + "!")
-
-#play_game()

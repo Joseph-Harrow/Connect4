@@ -1,6 +1,5 @@
-board = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "]]
 
-
+#Function to display a game board in command line
 def print_board(board):
   #Add Header
   header = ' '
@@ -19,18 +18,18 @@ def print_board(board):
     print('|   ' * (len(board[0]) +1))
     print('+---' * (len(board[0])) + '+')
 
+#Function to check if column can have a piece added
 def valid_column(board, column):
   valid = True
   #Check column not full
   if board[0][column-1] != " ":
     valid = False
-    #print("Column Full!")
   #Check valid column
   if column < 1 or column > 7:
-    #print("Invalid column!")
     valid = False
   return valid
 
+#Function to get all columns in which a piece can be placed
 def valid_moves(board):
   columns = []
   for index in range(1,len(board[0])+1):
@@ -38,6 +37,7 @@ def valid_moves(board):
       columns.append(index)
   return columns
 
+#Function to add a game piece into an already-validated column
 def add_piece(board, piece, column):  
   #Add piece to lowest empty row
   top_empty=""
@@ -51,6 +51,7 @@ def add_piece(board, piece, column):
       board[top_empty][column-1]=piece
       break
 
+#Function to check if the game board is full
 def any_spaces(board):
   empty = False
   for i in board[0]:
@@ -58,6 +59,7 @@ def any_spaces(board):
       empty = True
   return empty
 
+#Function to check the game board for any 4 connected pieces
 def check_fours(board, piece):
   #Horizontal fours
   for row in range(len(board)):
@@ -84,11 +86,12 @@ def check_fours(board, piece):
         return True
   return False
 
+#Function to check if the game has ended due to a win or draw
 def game_over(board):
   return not(any_spaces(board)) or check_fours(board,"X") or check_fours(board,"O")
 
 
-# #Setup function for running a two player game
+#Setup function for running a two player game
 def play_game():
   current_board = [[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "],[" "," "," "," "," "," "," "]]
 

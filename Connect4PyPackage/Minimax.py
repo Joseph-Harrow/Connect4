@@ -1,8 +1,10 @@
-from .Evaluators import *
-from .Script import *
+from .evaluators import *
+from .script import *
 from copy import deepcopy
 import random
 
+#Base function for evaluator, returning very high/low values if game is won, and
+#evaluating with the proper evaluator function if not
 def evaluator_base(board,func,*args):
     if check_fours(board, "X"):
         return float("Inf")
@@ -11,6 +13,7 @@ def evaluator_base(board,func,*args):
     else:
         return func(board,*args)
 
+#Implementation of minimax algorithm for choosing best move
 def minimax(input_board, is_maximizing, depth, alpha, beta, evaluator_func, *args):
     # Base case - the game is over, so we return the value of the board
     if game_over(input_board) or depth == 0:

@@ -1,4 +1,4 @@
-from .Script import *
+from .script import *
 import random
 
 #Test evaluator that just returns a random value

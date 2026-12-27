@@ -1,10 +1,11 @@
-from .Evaluators import *
-from .Script import *
-from .Minimax import *
+from .evaluators import *
+from .script import *
+from .minimax import *
 import json
 import math
 
-#Function to play 2*loops number of games with two different evaluators with equal depth and return the number of wins for each
+#Function to play 2*loops number of games with two different evaluators with equal depth and 
+#return the number of wins for each.
 def two_eval_sim(eval1, eval2, loops, depth=4, **kwargs):    
     Eval1win = 0
     Eval2win = 0
@@ -70,8 +71,8 @@ def two_eval_sim(eval1, eval2, loops, depth=4, **kwargs):
     return {Eval1String: Eval1win,Eval2String: Eval2win,"Ties": ties}
 
 
-#Get results dictionary from string in file
-def getResultsDict(filename):
+#Get results dictionary from string in file.
+def get_resultsdict(filename):
     with open(filename, "r") as f:
         raw_dict = f.read()
         if raw_dict == "":
@@ -81,8 +82,8 @@ def getResultsDict(filename):
 
     return resultsdict
 
-#Get win to loss ratio dictionary from results dictionary
-def getWinRatios(resultsdict):
+#Get win to loss ratio dictionary from results dictionary.
+def get_winratios(resultsdict):
     total_ratios = {}
     for key, value in resultsdict.items():
         if value[1]!=0:
@@ -92,12 +93,12 @@ def getWinRatios(resultsdict):
     return total_ratios
 
 
-#Function to run two_eval_sim comparing test evaluator Eval1 to base evaluator Eval2 for a range of factor values (for Eval1) between startVal and EndVal for 2*loops simulations
+#Function to run two_eval_sim comparing test evaluator Eval1 to base evaluator Eval2 for 
+#a range of factor values (for Eval1) between startVal and EndVal for 2*loops simulations.
 #Boolean Decimal turns on subdivisions of 0.1 between startVal and EndVal
-#filename is RELATIVE TO THIS FILE
 #Appends the results to the existing data in filename
-def modelSims(startVal, EndVal, decimal, loops, filename, Eval1, Eval2, depth, **kwargs):
-    resultsdict = getResultsDict(filename)
+def model_sims(startVal, EndVal, decimal, loops, filename, Eval1, Eval2, depth, **kwargs):
+    resultsdict = get_resultsdict(filename)
     print(resultsdict)
     #Get kwargs and name string for Eval2
     Annotate = kwargs.get("Annotate")
@@ -144,7 +145,7 @@ def modelSims(startVal, EndVal, decimal, loops, filename, Eval1, Eval2, depth, *
     #Show total results
     print(win_results)
     print(resultsdict)
-    total_ratios = getWinRatios(resultsdict)
+    total_ratios = get_winratios(resultsdict)
     print(total_ratios)
     #Write all to file
     with open(filename, "w") as f:
